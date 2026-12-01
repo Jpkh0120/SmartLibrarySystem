@@ -104,7 +104,7 @@ public class Notification {
         return member;
     }
 
-    public LocalDate getCreatedDaate() {
+    public LocalDate getCreatedDate() {
         return createdDate;
     }
 }
