@@ -1,4 +1,3 @@
-
 package za.ac.cput.domain;
 
 import java.time.LocalDate;
@@ -9,6 +8,12 @@ import java.time.LocalDate;
  * member, book and current reservation status.
  */
 public class Reservation {
+
+    public static final String STATUS_PENDING = "PENDING";
+    public static final String STATUS_CANCELLED = "CANCELLED";
+    public static final String STATUS_READY = "READY";
+    public static final String STATUS_FULFILLED = "FULFILLED";
+
     private String reservationId;
     private LocalDate reservationDate;
     private String status;
@@ -30,7 +35,7 @@ public class Reservation {
         this.member = member;
         this.book = book;
         this.reservationDate = LocalDate.now();
-        this.status = "PENDING";
+        this.status = STATUS_PENDING;
         this.queuePosition = queuePosition;
     }
 
@@ -53,7 +58,7 @@ public class Reservation {
      * and prints a cancellation message.
      */
     public void cancelReservation() {
-        this.status = "CANCELLED";
+        this.status = STATUS_CANCELLED;
         System.out.println("Reservation cancelled: " + reservationId);
     }
 
@@ -62,7 +67,7 @@ public class Reservation {
      * and prints a message indicating readiness for pickup.
      */
     public void markAsReady() {
-        this.status = "READY";
+        this.status = STATUS_READY;
         System.out.println("Reservation is ready for pickup: " + reservationId);
     }
 
@@ -71,7 +76,7 @@ public class Reservation {
      * and prints a completion message.
      */
     public void markAsFulfilled() {
-        this.status = "FULFILLED";
+        this.status = STATUS_FULFILLED;
         System.out.println("Reservation fulfilled: " + reservationId);
     }
 
