@@ -103,4 +103,8 @@ public class Notification {
     public Member getMember() {
         return member;
     }
+
+    public LocalDate getCreatedDaate() {
+        return createdDate;
+    }
 }
